@@ -79,9 +79,14 @@ has to pass. The long version is in the repository README.
 ## License
 
 [GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.en.html) or any
-later version (`AGPL-3.0-or-later`), for the server and the witness alike. Chosen
+later version (`AGPL-3.0-or-later`), for all the code here. Chosen
 deliberately for something that faces a network: if you run a modified Wegweiser as a
 service, the people using it are entitled to the source. "Or later" because contributions
 come under the DCO with no copyright assignment, so nobody holds the rights to all of the
 code, and only that form lets it follow its licence forward without asking every
 contributor one at a time.
+
+The website's code is under the same licence. Its writing and pictures are
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), and the examples in the
+documentation are [CC0](https://creativecommons.org/publicdomain/zero/1.0/), so that a
+configuration copied from it brings no conditions with it.
