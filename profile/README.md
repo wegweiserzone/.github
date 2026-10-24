@@ -28,6 +28,13 @@ told, rather than one of them quietly winning.
 journal. Zone history, a diff of any edit, the audit trail, incremental transfer to a
 secondary and rollback to an earlier state are one thing read five ways.
 
+**A cluster needs nothing beside it.** Three or five servers vote, and any more join to
+answer. They keep the same zones in step through that one journal, replicated, with no
+Postgres, no etcd and no primary and secondary wired up by hand. A change sent to any of
+them reaches the one that leads. Losing the majority stops changes and never answers: every
+server goes on answering from what it holds. Two servers that want a third vote run a
+witness, which keeps the log and answers nothing.
+
 **One API, and every client is a client of it.** The web interface and the `weg` command
 line reach the server the same way your own scripts would. Neither has a private path to
 the database, which is what keeps a feature from existing in one of them and not the other.
@@ -53,10 +60,12 @@ machine, on different ports.
 | | |
 | --- | --- |
 | [**wegweiser**](https://github.com/wegweiserzone/wegweiser) | The server, the web interface and the CLI. Install instructions, architecture, decision records. |
+| [**wegwitness**](https://github.com/wegweiserzone/wegwitness) | The witness: a third vote for a cluster of two, which keeps the log and answers nothing. |
+| [**wegweiser.zone**](https://github.com/wegweiserzone/wegweiser.zone) | The website, and with it [the documentation](https://wegweiser.zone/docs/), written as prose rather than as a reference. |
 
-That repository's README is where the current state lives: what is built, what is not, and
-what the release you are looking at actually covers. This page describes the project, not
-its progress.
+The documentation and the server's README are where the current state lives: what is built,
+what is not, and what the release you are looking at actually covers. This page describes
+the project, not its progress.
 
 ## How this is written
 
